@@ -1,0 +1,38 @@
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+actix-web = "4.5.1"
+base64 = "0.22.1"
+biscuit = "0.7.0"
+chrono = { version = "0.4.38", features = ["serde"]}
+env_logger = "0.11.3"
+futures = "0.3.30"
+log = "0.4.21"
+mongodb = { version = "2.8.2", features = ["tokio-sync"] }
+num-bigint = "0.4.4"
+pem = "3.0.4"
+rand = "0.8.5"
+redis = "0.25.2"
+rsa = "0.9.6"
+serde = { version = "1.0.197", features = ["derive"] }
+serde_json = "1.0.115"
+serde_yaml = "0.9.34"
+time = "0.3.36"
+uuid = { version = "1.8.0", features = [
+    "v4",                # Lets you generate random UUIDs
+    "fast-rng",          # Use a faster (but still sufficiently random) RNG
+    "macro-diagnostics", # Enable better diagnostics for compile-time UUIDs
+]}
+# below are opentelemetry libraries
+opentelemetry = { version = "0.26" }
+opentelemetry_sdk = { version = "0.26", features = ["rt-tokio"] }
+opentelemetry-jaeger = { version = "0.16", features = ["tokio"] }
+opentelemetry-semantic-conventions = "0.26.0"
+opentelemetry-stdout = "0.26.0"
+opentelemetry-appender-log = "0.26.0"
+opentelemetry-otlp = "0.26.0"

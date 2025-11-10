@@ -1,0 +1,34 @@
+log:
+  level: debug # info, trace, error, warn
+config:
+  port: 8890
+  observabilityPort: 2112
+  appName: rust-idp
+jwk:
+  kty: RSA
+  alg: RS256
+  usage: sig
+store:
+  dbType: MONGO # MONGO
+  redis:
+    host: "0.0.0.0"
+    port: 6379
+    isTls: false
+    ttl: 60
+  mongo:
+    host: localhost
+    port: 27017
+    ttl: 60
+    collectionName: my-collection
+    keysCollectionName: keys-collection
+    username: root
+    password: pass12345
+    source: admin
+observability: 
+  tracing:
+    serviceName: idp-tracing-service
+    endpoint: http://localhost:4317
+  metrics:
+    serviceName: idp-metrics-service
+  logs:
+    serviceName: idp-logs-service

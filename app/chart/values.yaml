@@ -1,0 +1,117 @@
+replicaCount: 1
+
+image:
+  repository: k3d-registry.localhost:5000/rust-idp
+  pullPolicy: Always
+  tag: "latest"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: "rust-idp"
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext: {}
+
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: ""
+  annotations: {}
+  hosts:
+    - host: rust-idp.lvh.me
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+resources: {}
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+application:
+  port: 8080
+
+env:
+  TZ: "Europe/Rome"
+  JAEGER_SERVICE_NAME: "rust-idp"
+  JAEGER_AGENT_HOST: "jaeger-agent.monitoring.svc.cluster.local"
+  JAEGER_AGENT_PORT: "6831"
+  JAEGER_SAMPLER_TYPE: "probabilistic"
+  JAEGER_SAMPLER_PARAM: "1.0"
+  JAEGER_REPORTER_LOG_SPANS: "false"
+
+observability:
+  port: 2112  # porta di esposizione dei servizi di osservabilità
+  readtimeout: 1m # read timeout di default per il server di osservabilità
+  writetimeout: 1m # write timeout di default per il server di osservabilità
+  datadog:
+    enabled: false
+  prometheus:
+    enabled: true
+    scrapePort: #Port for prometheus scraping. If not specified observability.port will be used
+    scrapePath: #Path for prometheus scraping. If not specified observability.metrics.path will be used
+  grafana:
+    enabled: false
+  metrics:
+    path: /metrics
+  probes:
+    liveness:
+      enabled: true  # Enable liveness probe
+      httpGet:
+        path: /liveness # Path for liveness probe
+        port: 8890 # Port for liveness probe
+        scheme: HTTP # Scheme for liveness probe
+      initialDelaySeconds: 2 # Initial Delay for liveness probe
+      periodSeconds: 30 # Period in seconds for liveness probe
+      successThreshold: 1 # Success Threshold for liveness probe
+      failureThreshold: 3 # Failure Threshold for liveness probe
+      timeoutSeconds: 1 # Timeout in seconds for liveness probe
+
+    readiness:
+      enabled: true # Enable readiness probe
+      httpGet:
+        path: /readiness # Path for readiness probe
+        port: 8890 # Port for readiness probe
+        scheme: HTTP # Scheme for readiness probe
+      initialDelaySeconds: 2 # Initial Delay for readiness probe
+      periodSeconds: 30 # Period in seconds for readiness probe
+      successThreshold: 1 # Success Threshold for readiness probe
+      failureThreshold: 3 # Failure Threshold for readiness probe
+      timeoutSeconds: 1 # Timeout in seconds for readiness probe
+
+tracing:
+  collectorURL: jaeger-collector.monitoraggio.svc:14267
+  sidecar:
+    enabled: false # abilita il sidecar di tracing. Se true, env.JAEGER_AGENT_* devono essere settati coerentemente
+    image:
+      imageName: jaegertracing/jaeger-agent
+      pullPolicy: IfNotPresent
+      tag: 1.13
+    resources:
+      limits:
+        cpu: 200m
+        memory: 200Mi
+      requests:
+        cpu: 100m
+        memory: 100Mi

@@ -1,0 +1,8 @@
+/target
+.vscode/
+*.p8
+*.der
+*.pem
+*.pub
+/.cargo/
+/mockdata/
